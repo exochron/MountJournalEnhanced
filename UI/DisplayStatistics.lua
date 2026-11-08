@@ -356,7 +356,7 @@ ADDON.Events:RegisterCallback("loadUI", function()
     end
     ADDON.Events:RegisterCallback("OnUpdateMountDisplay", callback, ADDON_NAME .. 'DisplayStatistics')
     CollectionsJournal:HookScript("OnSizeChanged", function()
-        if CollectionsJournal:IsResizable() and CollectionsJournal.selectedTab == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS then
+        if CollectionsJournal:IsResizable() and CollectionsJournal_GetTab(CollectionsJournal) == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS then
             callback()
         end
     end)

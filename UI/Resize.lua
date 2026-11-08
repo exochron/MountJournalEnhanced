@@ -7,9 +7,13 @@ function ADDON.UI:RestoreWindowSize()
     end
 end
 
+local function IsMJTabActive()
+    return CollectionsJournal_GetTab(CollectionsJournal) == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS
+end
+
 local function SetJournalSize()
     if not InCombatLockdown() then
-        if CollectionsJournal:IsShown() and CollectionsJournal.selectedTab == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS then
+        if CollectionsJournal:IsShown() and IsMJTabActive() then
             local setting = ADDON.settings.ui.windowSize
             if setting[1] > 0 and setting[2] > 0 then
                 CollectionsJournal:SetSize(setting[1], setting[2])
@@ -55,7 +59,7 @@ local function init()
     end
 
     CJ:HookScript("OnSizeChanged", function(_, width, height)
-        if CJ:IsResizable() and CJ.selectedTab == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS then
+        if CJ:IsResizable() and IsMJTabActive() then
             ADDON.settings.ui.windowSize = { width, height }
         end
     end)
@@ -85,7 +89,7 @@ end, "Resize")
 EventRegistry:RegisterCallback("MountJournal.OnShow", function()
     if loaded then
         SetJournalSize()
-        CollectionsJournal:SetResizable(ADDON.settings.ui.showResizeEdge and CollectionsJournal.selectedTab == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS)
+        CollectionsJournal:SetResizable(ADDON.settings.ui.showResizeEdge and IsMJTabActive())
     end
 end, ADDON_NAME .. '_Resize')
 EventRegistry:RegisterCallback("MountJournal.OnHide", function()
@@ -104,6 +108,6 @@ ADDON.Events:RegisterFrameEventAndCallback("PLAYER_REGEN_ENABLED", function()
         if not CollectionsJournal:IsClampedToScreen() then
             CollectionsJournal:SetClampedToScreen(true)
         end
-        CollectionsJournal:SetResizable(ADDON.settings.ui.showResizeEdge and CollectionsJournal.selectedTab == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS)
+        CollectionsJournal:SetResizable(ADDON.settings.ui.showResizeEdge and IsMJTabActive())
     end
 end, ADDON_NAME .. '_Resize')
