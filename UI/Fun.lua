@@ -32,7 +32,7 @@ ADDON.Events:RegisterCallback("loadUI", function()
 
     portrait:EnableMouse(true)
     portrait:HookScript("OnMouseDown", function()
-        if CollectionsJournal.selectedTab == 1 then
+        if CollectionsJournal_GetTab(CollectionsJournal) == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS then
             togglePortrait(strsub(portrait:GetTexture(), 1, 8) == "Portrait")
         end
     end)
