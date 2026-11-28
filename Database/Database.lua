@@ -3,21 +3,34 @@ local _, ADDON = ...
 ADDON.DB = {}
 
 local build = select(4, GetBuildInfo())
-if build < 120105 then
-    ADDON.DB.Recent = {
-        ["minID"] = 3011,
-        ["blacklist"] = {3033,3036,2781},
-        ["whitelist"] = {2652,2781,2821,2839,2980,3002,3003,3004},
-    }
-else
+if build < 120107 then
     ADDON.DB.Recent = {
         ["minID"] = 3137,
         ["blacklist"] = {},
         ["whitelist"] = {2649, 2698, 2981,3034, 3066, 2781},
     }
+else
+    ADDON.DB.Recent = {
+        ["minID"] = 3161,
+        ["blacklist"] = {},
+        ["whitelist"] = {2187,2481,2494,2521,2927,2581,3000,3133,3134,3135,3136},
+    }
 end
 
 ADDON.DB.Source = {
+    ["Talebound"] = {
+        [448849] = true, -- The Watcher in the Waves
+        [1217340] = true, -- Lost Mare of the Maddening Faire
+        [1218014] = true, -- Night Court Courier
+        [1226531] = true, -- Enchanted Woodland Wanderer
+        [1235820] = true, -- Faith-Cursed Courser
+        [1282274] = true, -- Ambermill Traveler's Rouncey
+        [1296315] = true, -- Shadowbound Storybook
+        [1313280] = true, -- Stone-Carved Crusher
+        [1313284] = true, -- Autumn Dream Jumper
+        [1313363] = true, -- Shadowpaw Wood Watcher
+    },
+
     ["Drop"] = {
         -- sourceType = 1
         -- generated drop chances and locations are within sources.db.lua
@@ -496,7 +509,7 @@ ADDON.DB.Source = {
         [1218307] = true, -- Void-Scarred Windrider - Vision of Orgrimmar (Revisited)
         [1263635] = { 2658, 23 }, -- Spectral Hawkstrider - Windrunner Spire (Mythic)
         [1265784] = { 2662, 23 }, -- Lucent Hawkstrider - Magister's Terrace (Mythic)
-        [1300776] = { 2880, 1 }, -- The Writhing Brood -- Altar of Fangs
+        [1300776] = { 2880, 23 }, -- The Writhing Brood -- Altar of Fangs (Mythic)
 
         -- Raid
         -- difficulty: 3=10Normal; 4=25Normal; 5=10Hero; 6=25Hero; 14=Normal; 15=Hero; 16=Mythic; 17=LFR
@@ -1607,6 +1620,7 @@ ADDON.DB.Source = {
 
         ["Feast of Winter Veil"] = {
             [191314] = true, -- Minion of Grumpus
+            [1321944] = true, -- Winterrrgl's Pine-Powered Candy Cane Contraption
         },
     },
 
