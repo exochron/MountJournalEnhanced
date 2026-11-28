@@ -18,6 +18,7 @@ ADDON.DB.Family = {
 [1570] = true, -- Prototype Leaper
 [1571] = true, -- Russet Bufonid
 [1595] = true, -- Cerulean Marsh Hopper
+[3135] = true, -- Autumn Dream Jumper
 },
 },
 ["Arachnids"] = {
@@ -431,6 +432,7 @@ ADDON.DB.Family = {
 [1387] = true, -- Desire's Battle Gargon
 [1388] = true, -- Gravestone Battle Gargon
 [1389] = true, -- Battle Gargon Silessa
+[3134] = true, -- Stone-Carved Crusher
 },
 ["Hounds"] = {
 [606] = true, -- Core Hound
@@ -504,6 +506,7 @@ ADDON.DB.Family = {
 [1393] = true, -- Wild Glimmerfur Prowler
 [1841] = true, -- Crimson Glimmerfur
 [2815] = true, -- Snowpaw Glimmerfur Prowler
+[3136] = true, -- Shadowpaw Wood Watcher
 },
 },
 ["Cats"] = {
@@ -591,7 +594,7 @@ ADDON.DB.Family = {
 [1689] = true, -- Vicious Sabertooth
 [2198] = true, -- Kor'kron Warsaber
 [2199] = true, -- Blackrock Warsaber
-[2200] = true, -- [PH] Nightsaber Horde Mount White
+[2200] = true, -- Winterspring Frostsaber
 [2586] = true, -- Moonlit Nightsaber
 },
 ["Stone Cats"] = {
@@ -627,6 +630,7 @@ ADDON.DB.Family = {
 ["Crabs"] = {
 [1238] = true, -- Snapback Scuttler
 [1574] = true, -- Crusty Crawler
+[2981] = true, -- Tuskarr Hermit Crab
 [3131] = true, -- Tuskarr Hermit Crab
 },
 ["Demons"] = {
@@ -755,6 +759,13 @@ ADDON.DB.Family = {
 [1183] = true, -- Skullripper
 [2339] = true, -- Jani's Trashpile
 [2587] = true, -- Ivory Savagemane
+[3176] = true, -- Reanimated Skeletal Raptor
+},
+["Stegodon"] = {
+[3161] = true, -- Attuned Ancient Stegodon
+[3162] = true, -- Crackling Ancient Stegodon
+[3163] = true, -- Rumbling Jungle Stegodon
+[3164] = true, -- Thundering Primal Stegodon
 },
 },
 ["Dragonhawks"] = {
@@ -853,6 +864,7 @@ ADDON.DB.Family = {
 [2647] = true, -- Ashened Cataclysm
 [2936] = true, -- Golden Ashened Cataclysm
 [2948] = true, -- Golden Ashened Cataclysm
+[3133] = true, -- Black Malice
 [3152] = true, -- Cerulean Drake
 },
 ["Grand Drakes"] = {
@@ -1123,7 +1135,7 @@ ADDON.DB.Family = {
 [800] = true, -- Brinedeep Bottom-Feeder
 [1692] = true, -- Wondrous Wavewhisker
 [2186] = true, -- Blue Old God Fish Mount
-[2187] = true, -- Underlight Shorestalker
+[2187] = true, -- The Watcher in the Waves
 [2188] = true, -- Kah, Legend of the Deep
 [2189] = true, -- Underlight Corrupted Behemoth
 [2299] = true, -- Vicious Electro Eel
@@ -1152,7 +1164,7 @@ ADDON.DB.Family = {
 },
 ["Hedgehog"] = {
 [2520] = true, -- Spring Harvesthog
-[2521] = true, -- Summer Harvesthog
+[2521] = true, -- Enchanted Woodland Wanderer
 [2522] = true, -- Winter Harvesthog
 [2523] = true, -- Autumn Harvesthog
 },
@@ -1177,7 +1189,7 @@ ADDON.DB.Family = {
 [894] = true, -- Highlord's Valorous Charger
 [1198] = true, -- Kul Tiran Charger
 [1245] = true, -- Bloodflank Charger
-[2481] = true, -- Midnight Darkmoon Charger
+[2481] = true, -- Lost Mare of the Maddening Faire
 [2482] = true, -- Lively Darkmoon Charger
 [2483] = true, -- Violet Darkmoon Charger
 [2484] = true, -- Snowy Darkmoon Charger
@@ -1185,7 +1197,7 @@ ADDON.DB.Family = {
 [2726] = true, -- Felscorned Highlord's Charger
 [2785] = true, -- Relinquished Scarlet Charger
 [2926] = true, -- Gilnean Iron Charger
-[2927] = true, -- Gilnean Copper Charger
+[2927] = true, -- Ambermill Traveler's Rouncey
 [2928] = true, -- Pyrewood Rebel's Rouncey
 [2929] = true, -- Gilneas Loyalist's Rouncey
 },
@@ -1324,7 +1336,7 @@ ADDON.DB.Family = {
 [2572] = true, -- Banshee's Chilling Charger
 [2579] = true, -- Forsaken's Grotesque Charger
 [2580] = true, -- Wailing Banshee's Charger
-[2581] = true, -- Banshee's Sickening Charger
+[2581] = true, -- Faith-Cursed Courser
 [2679] = true, -- Bonesteed of Triumph
 [2681] = true, -- Bonesteed of Bloodshed
 [2682] = true, -- Bonesteed of Plague
@@ -1426,7 +1438,7 @@ ADDON.DB.Family = {
 [2489] = true, -- Pearlescent Butterfly
 [2491] = true, -- Ruby Butterfly
 [2492] = true, -- Spring Butterfly
-[2494] = true, -- Midnight Butterfly
+[2494] = true, -- Night Court Courier
 [2977] = true, -- Sunflare Driftmoth
 [3068] = true, -- Sunflash Driftmoth
 },
@@ -1975,6 +1987,7 @@ ADDON.DB.Family = {
 [3017] = true, -- Blushing Witchwick's Rider
 [3018] = true, -- Carmine Witchwick's Rider
 [3119] = true, -- Wintry Witchwick's Rider
+[3172] = true, -- Winterrrgl's Pine-Powered Candy Cane Contraption
 },
 ["Carpets"] = {
 [279] = true, -- Magnificent Flying Carpet
@@ -2155,6 +2168,7 @@ ADDON.DB.Family = {
 [1532] = true, -- Soaring Spelltome
 [2802] = true, -- Geargrinder Mk. 11
 [2832] = true, -- The Sire's Palanquin
+[3000] = true, -- Shadowbound Storybook
 },
 ["Rockets"] = {
 [211] = true, -- X-51 Nether-Rocket
@@ -2229,7 +2243,7 @@ ADDON.DB.Family = {
 [1246] = true, -- Ironclad Frostclaw
 [1285] = true, -- Frostwolf Snarler
 [2201] = true, -- Sentinel War Wolf
-[2202] = true, -- [PH] Alliance Wolf Mount
+[2202] = true, -- Goldrinn Shrine Defender
 [2203] = true, -- Kaldorei War Wolf
 },
 ["Wilderlings"] = {
