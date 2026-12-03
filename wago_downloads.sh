@@ -40,8 +40,7 @@ fi
 
 # Extract the data-page attribute.
 payload="$(
-    printf '%s\n' "$app_line" |
-    sed -n 's/.*data-page="\([^"]*\)".*/\1/p'
+    echo $app_line | sed 's/<script data-page="app" type="application\/json">//' | sed 's/<\/script>.*//'
 )"
 
 if [[ -z "$payload" ]]; then
