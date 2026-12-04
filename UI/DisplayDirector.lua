@@ -71,7 +71,7 @@ end
 local function GetAnimationsOfCurrentMount()
     -- Look into AnimKitSegment for suiting AnimIDs. The ParentAnimKitID should only has 1 segment.
     local animations = {
-        ["stand"] = 1,
+        ["stand"] = 0,
         ["walk"] = 1132, -- AnimID=4
         ["walk_back"] = 4749, -- AnimID=13
         ["run"] = 603, -- AnimID=5
@@ -82,14 +82,22 @@ local function GetAnimationsOfCurrentMount()
         animations["walk_back"] = nil
         animations["fly_idle"] = nil
         animations["fly"] = 1273 -- 556
-    end
-
-    local mountId = ADDON.Api:GetSelected()
-    local _, _, _, _, mountType = C_MountJournal.GetMountInfoExtraByID(mountId)
-
-    if not tContains(ADDON.DB.Type.flying.typeIDs, mountType) then
+    elseif ADDON.isForever then
+        animations["walk"] = 37726
+        animations["walk_back"] = 35376
+        animations["run"] = 32530
         animations["fly_idle"] = nil
         animations["fly"] = nil
+    end
+
+    if ADDON.DB.Type["flying"] then
+        local mountId = ADDON.Api:GetSelected()
+        local _, _, _, _, mountType = C_MountJournal.GetMountInfoExtraByID(mountId)
+
+        if not tContains(ADDON.DB.Type.flying.typeIDs, mountType) then
+            animations["fly_idle"] = nil
+            animations["fly"] = nil
+        end
     end
 
     return animations
@@ -100,7 +108,7 @@ local function PlayAnimationByType(type)
     local actor = MountJournal.MountDisplay.ModelScene:GetActorByTag("unwrapped")
     if actor then
         actor:StopAnimationKit() -- changing animation while an Animationkit runs, cancels new animation afterwards.
-        actor:PlayAnimationKit(animations[type] or 1, true)
+        actor:PlayAnimationKit(animations[type] or 0, true)
     end
 end
 
@@ -265,8 +273,9 @@ local function BuildCameraPanel()
     container.specialButton:HookScript("OnClick", function()
         local actor = MountJournal.MountDisplay.ModelScene:GetActorByTag("unwrapped")
         if actor then
-            actor:PlayAnimationKit(1371)
-            actor:PlayAnimationKit(1371) -- animation gets sometimes canceled. second call is to enforce it.
+            local animKitId = ADDON.isForever and 38188 or 1371
+            actor:PlayAnimationKit(animKitId)
+            actor:PlayAnimationKit(animKitId) -- animation gets sometimes canceled. second call is to enforce it.
             ADDON.settings.ui.displayAnimation = "stand" -- back to normal stand
         end
     end)

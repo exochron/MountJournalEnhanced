@@ -151,10 +151,12 @@ local function setupContainer()
         else
             lang = strsub(locale, 1, 2)
         end
-        if  WOW_PROJECT_ID == WOW_PROJECT_CATACLYSM_CLASSIC then
+        if WOW_PROJECT_ID == WOW_PROJECT_CATACLYSM_CLASSIC then
             lang = "cata/"..lang
-        elseif  WOW_PROJECT_ID == WOW_PROJECT_MISTS_CLASSIC then
+        elseif WOW_PROJECT_ID == WOW_PROJECT_MISTS_CLASSIC then
             lang = "mop-classic/"..lang
+        elseif ADDON.isForever then
+            lang = "forever/"..lang
         end
 
         LibStub("LibCopyDialog"):Open("https://www.wowhead.com/"..lang.."/spell="..spellId)
@@ -283,7 +285,7 @@ local function updateContainer(mountId, container)
     end
 
     container.Rarity:Hide()
-    if ADDON.isRetail and settings.Rarity then
+    if (ADDON.isRetail or ADDON.isForever) and settings.Rarity then
         LibMountsRarity = LibMountsRarity or LibStub("MountsRarity-2.0")
         local rarity = LibMountsRarity:GetRarityByID(mountId)
         if rarity ~= nil then

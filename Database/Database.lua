@@ -441,9 +441,6 @@ ADDON.DB.Source = {
         -- Horde ---------------------
         ------------------------------
 
-        -- pre 1.4
-        [578] = true, -- Black Wolf
-
         -- Orgrimmar
         [32243] = true, -- Tawny Wind Rider
         [32244] = true, -- Blue Wind Rider
@@ -767,6 +764,9 @@ ADDON.DB.Source = {
         -- Alliance ------------------
         ------------------------------
 
+        -- Stormpike Guard
+        [23510] = true, -- Stormpike Battle Charger
+
         -- Stormwind
         [458] = true, -- Brown Horse
         [470] = true, -- Black Stallion
@@ -878,7 +878,11 @@ ADDON.DB.Source = {
         -- Horde ---------------------
         ------------------------------
 
+        -- Frostwolf Clan
+        [23509] = true, -- Frostwolf Howler
+
         -- Orgrimmar
+        [578] = true, -- Black Wolf
         [580] = true, -- Timber Wolf
         [6653] = true, -- Dire Wolf
         [6654] = true, -- Brown Wolf

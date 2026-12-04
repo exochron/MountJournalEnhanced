@@ -92,7 +92,7 @@ local function FilterTradableMounts(mountId)
 end
 
 local function FilterRecentMounts(mountId)
-    return ADDON.isClassic
+    return ADDON.isClassic or ADDON.isForever
             or not ADDON.settings.filter.onlyRecent
             or (RecentDB.minID <= mountId and not tContains(RecentDB.blacklist, mountId))
             or tContains(RecentDB.whitelist, mountId)

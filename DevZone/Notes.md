@@ -1,15 +1,20 @@
 This is a list of ideas I'd like to add at some point.
 
 ### Road to Forever
-- disable filter and sort for:
-  - expansion
-  - rarity
-  - recent additions
-  - various sources/world events
-- check keybinding
-- gamepad support
+- [ ] /mountspecial and animation doesn't work
+    - [ ] also keybinding 
+- [ ] changing favorites doesn't update UI immediately
+- [ ] use api to detect metric formating
+- [ ] show subfamily directly when only 1 subcategory for family filter
+- [ ] restyle pet assignment
+- optional:
+    - [ ] reverse sort by rarity
+    - [ ] autoignore encrypted mounts
+    - [ ] link/fill vendor + reputation mounts
+    - [ ] gamepad support?
 
 ### Todos
+- button to unwrap all mounts
 - Minimap icons for LDB plugins
 - (item info instead of tradable db)
 - Move DRIVE toolbar button as dropdown under settings

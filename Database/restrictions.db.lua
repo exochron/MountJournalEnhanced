@@ -109,4 +109,6 @@ ADDON.DB.Restrictions = {
 [2729] = { ["class"]={"SHAMAN",}, }, -- Farseer's Felscorned Tempest
 [2730] = { ["class"]={"WARLOCK",}, }, -- Felscorned Netherlord's Dreadsteed
 [2731] = { ["class"]={"WARRIOR",}, }, -- Felscorned War Wyrm
+[2923] = { ["class"]={"PALADIN",}, ["race"]={"Undead",}, ["quest"]={94971,}, }, -- Summon Warhorse
+[3001] = { ["class"]={"PALADIN",}, ["race"]={"Undead",}, ["quest"]={97185,}, }, -- Summon Forsaken Charger
 }
