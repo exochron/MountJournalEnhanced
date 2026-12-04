@@ -56,7 +56,9 @@ local function testDatabase()
     local filterSettingsBackup = CopyTable(ADDON.settings.filter)
 
     runFilterTest("source")
-    runFilterTest("mountType")
+    if not ADDON.isForever then
+        runFilterTest("mountType")
+    end
     runFilterTest("faction")
     runFilterTest("family")
     runFilterTest("expansion")

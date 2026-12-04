@@ -49,15 +49,6 @@ local function init()
         CJ:SetClampedToScreen(true)
     end
 
-    -- Right Point is originally tied to WardrobeCollectionFrame.ItemsCollectionFrame.PagingFrame.
-    -- That breaks/prevents resizing of the WardrobeCollection and therefore the whole CollectionsJournal.
-    -- see TransmogFrameMixin:OnLoad()
-    -- (since 9.1.5)
-    -- TODO: remove after 12.0 launch
-    if WardrobeTransmogFrame then
-        WardrobeTransmogFrame.ToggleSecondaryAppearanceCheckbox.Label:SetPoint("RIGHT", WardrobeTransmogFrame.ToggleSecondaryAppearanceCheckbox, "RIGHT", 140, 0)
-    end
-
     CJ:HookScript("OnSizeChanged", function(_, width, height)
         if CJ:IsResizable() and IsMJTabActive() then
             ADDON.settings.ui.windowSize = { width, height }
