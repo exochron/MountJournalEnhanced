@@ -2,14 +2,12 @@ This is a list of ideas I'd like to add at some point.
 
 ### Road to Forever
 - [ ] disable filter and sort for:
-  - expansion
-  - rarity
-  - recent additions
   - various sources/world events
 - [ ] check keybinding
 - [ ] /mountspecial and animation doesn't work
 - [ ] animation picker doesnt work
 - [ ] changing favorites doesn't update UI immediately
+- [ ] Debug Tests
 - [ ] use api to detect metric formating
 - gamepad support?
 

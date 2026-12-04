@@ -32,8 +32,10 @@ function ADDON.UI.FDD:AddSortMenu(root)
     CreateSortRadio(root, NAME, 'name')
     CreateSortRadio(root, TYPE, 'type')
     CreateSortRadio(root, L.SORT_BY_FAMILY, 'family')
-    CreateSortRadio(root, EXPANSION_FILTER_TEXT, 'expansion')
-    if ADDON.isRetail then
+    if GetClientDisplayExpansionLevel() > 0 then
+        CreateSortRadio(root, EXPANSION_FILTER_TEXT, 'expansion')
+    end
+    if ADDON.isRetail or ADDON.isForever then
         CreateSortRadio(root, RARITY, 'rarity')
     end
 

@@ -410,7 +410,7 @@ local function setupFilterMenu(dropdown, root)
         setupExpansionMenu(root:CreateButton(EXPANSION_FILTER_TEXT))
     end
     ADDON.UI.FDD:AddColorMenu(root:CreateButton(COLOR))
-    if ADDON.isRetail then
+    if ADDON.isRetail or ADDON.isForever then
         setupRarityMenu(root:CreateButton(RARITY))
     end
 

@@ -285,7 +285,7 @@ local function updateContainer(mountId, container)
     end
 
     container.Rarity:Hide()
-    if ADDON.isRetail and settings.Rarity then
+    if (ADDON.isRetail or ADDON.isForever) and settings.Rarity then
         LibMountsRarity = LibMountsRarity or LibStub("MountsRarity-2.0")
         local rarity = LibMountsRarity:GetRarityByID(mountId)
         if rarity ~= nil then
