@@ -7,7 +7,8 @@ ADDON.ClientLocale = GetLocale()
 ADDON.ClientRegion = GetCurrentRegionName()
 
 ADDON.isRetail = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
-ADDON.isClassic = not ADDON.isRetail
+ADDON.isForever = WOW_PROJECT_ID == WOW_PROJECT_CAMELOT
+ADDON.isClassic = not ADDON.isRetail and not ADDON.isForever
 
 -- see: https://www.townlong-yak.com/framexml/live/Blizzard_SharedXML/CallbackRegistry.lua
 ADDON.Events = CreateFromMixins(EventRegistry)
@@ -102,6 +103,10 @@ end, "init")
 EventRegistry:RegisterCallback("MountJournal.OnShow", function()
     -- MountJournal gets always initially shown before switching to the actual tab.
     if CollectionsJournal_GetTab(CollectionsJournal) == COLLECTIONS_JOURNAL_TAB_INDEX_MOUNTS and not ADDON.initialized then
+        if C_CVar.GetCVarBool("onlyShowCollectedItemsInJournal") then
+            C_CVar.SetCVar("onlyShowCollectedItemsInJournal", 0)
+        end
+
         InitUI()
         ADDON.initialized = true
         C_Timer.After(0, function()

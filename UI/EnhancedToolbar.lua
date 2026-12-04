@@ -6,13 +6,13 @@ local renderToolbar
 do
     local options
 
-    if ADDON.isClassic then
+    if ADDON.isClassic or ADDON.isForever then
         options = {
             SyncTarget = ADDON.L.SYNC_TARGET_TIP_TITLE,
             PetSlot = ADDON.L.PET_ASSIGNMENT_TITLE,
             RandomFavorite = MOUNT_JOURNAL_SUMMON_RANDOM_FAVORITE_MOUNT,
         }
-    else
+    elseif ADDON.isRetail then
         options = {
             Equiment = MOUNT_EQUIPMENT_LEVEL_UP_FEATURE,
             SyncTarget = ADDON.L.SYNC_TARGET_TIP_TITLE,
@@ -81,6 +81,10 @@ renderToolbar = function()
 
     if MountJournal.SummonRandomFavoriteSpellFrame then
         MountJournal.SummonRandomFavoriteSpellFrame.Label:SetShown(activeCount == 1 and MountJournal.SummonRandomFavoriteSpellFrame.Button:IsShown())
+        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES then
+            hooksecurefunc(MountJournal.SummonRandomFavoriteSpellFrame, "UpdateVisibility", function (self) self:Show() end)
+            MountJournal.SummonRandomFavoriteSpellFrame:Show()
+        end
     end
 end
 

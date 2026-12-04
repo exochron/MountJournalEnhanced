@@ -83,6 +83,7 @@ local function GetAnimationsOfCurrentMount()
         animations["fly_idle"] = nil
         animations["fly"] = 1273 -- 556
     end
+    --todo: animations for forever
 
     local mountId = ADDON.Api:GetSelected()
     local _, _, _, _, mountType = C_MountJournal.GetMountInfoExtraByID(mountId)

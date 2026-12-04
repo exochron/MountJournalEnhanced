@@ -1,13 +1,19 @@
 This is a list of ideas I'd like to add at some point.
 
 ### Road to Forever
-- disable filter and sort for:
+- [ ] disable filter and sort for:
   - expansion
   - rarity
   - recent additions
   - various sources/world events
-- check keybinding
-- gamepad support
+- [ ] check keybinding
+- [ ] /mountspecial and animation doesn't work
+- [ ] animation picker doesnt work
+- [ ] changing favorites doesn't update UI immediately
+- [ ] summon Random mount
+- [ ] mount count resets position after reopening
+- [ ] use api to detect metric formating
+- gamepad support?
 
 ### Todos
 - Minimap icons for LDB plugins
