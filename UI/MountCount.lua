@@ -132,6 +132,9 @@ end)
 ADDON.Events:RegisterCallback("loadUI", function()
     ADDON:ApplySetting('showPersonalCount', ADDON.settings.ui.showPersonalCount)
 end, "mount count")
+EventRegistry:RegisterCallback("MountJournal.OnShow", function()
+    ADDON:ApplySetting('showPersonalCount', ADDON.settings.ui.showPersonalCount)
+end, ADDON_NAME .. '_MountCount')
 
 ADDON.UI:RegisterUIOverhaulCallback(function(self)
     if self == MountJournal.MountCount then
