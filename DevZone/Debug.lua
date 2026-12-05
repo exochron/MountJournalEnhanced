@@ -18,7 +18,7 @@ local function runFilterTest(testName)
         end
     end
     ADDON.settings.filter.hiddenIngame = true
-    ADDON:FilterMounts()
+    ADDON:FilterMounts(true)
     ADDON.Api:GetDataProvider():ForEach(function(data)
         local mountId = data.mountID
         local name, spellID, _, _, _, sourceType = C_MountJournal.GetMountInfoByID(mountId)
