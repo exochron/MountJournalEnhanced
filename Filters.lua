@@ -229,12 +229,12 @@ local function FilterByFaction(isFaction, faction)
             or (ADDON.settings.filter.faction.horde and faction == 0)
 end
 
-local function FilterBySource(mountId, spellId, sourceType, preparedSettings)
+local function FilterBySource(mountId, spellId, sourceType, preparedSettings, fromTest)
     if preparedSettings[spellId] ~= nil then
         return preparedSettings[spellId]
     end
 
-    local fallback = true
+    local fallback = fromTest or false
     for source, value in pairs(ADDON.settings.filter.source) do
         if SourceDB[source] and ((
                 SourceDB[source]["sourceType"] and tContains(SourceDB[source]["sourceType"], sourceType)
@@ -322,7 +322,7 @@ local function FilterByRarity(mountID, allSettings)
             or (rarity >= 50.0 and ADDON.settings.filter.rarity[Enum.ItemQuality.Common])
 end
 
-function ADDON:FilterMounts()
+function ADDON:FilterMounts(fromTest)
     local result = {}
     local resultCounter = 0
     local ids = C_MountJournal.GetMountIDs()
@@ -378,7 +378,7 @@ function ADDON:FilterMounts()
                     and FilterRecentMounts(mountId)
                     and FilterCollectedMounts(isCollected)
                     and FilterByFaction(isFaction, faction)
-                    and (allSettingsSource or FilterBySource(mountId, spellId, sourceType, preparedSource))
+                    and (allSettingsSource or FilterBySource(mountId, spellId, sourceType, preparedSource, fromTest))
                     and (allSettingsType or FilterByType(mountId, preparedTypes))
                     and (allSettingsFamily or FilterByFamily(mountId, preparedFamily))
                     and (allSettingsExpansion or FilterByExpansion(mountId, preparedExpansion))
