@@ -106,6 +106,14 @@ ADDON.DB.Family = {
 [2076] = true, -- Luxurious Riding Crane
 [2077] = true, -- Tropical Riding Crane
 [2636] = true, -- Celestial Riding Crane
+[2952] = true, -- Swift Empyrean Galestrider
+[2953] = true, -- Swift Regal Galestrider
+[2954] = true, -- Swift Stormy Galestrider
+[2955] = true, -- Empyrean Galestrider
+[2957] = true, -- Regal Galestrider
+[2958] = true, -- Stormy Galestrider
+[2997] = true, -- Umber Galestrider
+[2998] = true, -- Swift Umber Galestrider
 },
 ["Crows"] = {
 [634] = true, -- Solar Spirehawk
@@ -189,6 +197,7 @@ ADDON.DB.Family = {
 [3108] = true, -- [PH] Purple Cat Mount
 [3109] = true, -- [PH] Brown Cat Mount
 [3110] = true, -- [PH] White Blue Cat Mount
+[3111] = true, -- Cerulean Prideclaw
 },
 ["Pandaren Phoenixes"] = {
 [503] = true, -- Crimson Pandaren Phoenix
@@ -207,6 +216,7 @@ ADDON.DB.Family = {
 [2090] = true, -- Polly Roger
 [2147] = true, -- Polly Roger
 [2324] = true, -- Hooktalon
+[3175] = true, -- Markeet of the Infinite
 },
 ["Peafowl"] = {
 [2035] = true, -- Majestic Azure Peafowl
@@ -411,7 +421,9 @@ ADDON.DB.Family = {
 [2779] = true, -- Witherbark Warbear Mother
 [2781] = true, -- Amani Hex Bear
 [2972] = true, -- Spring Panda
+[3085] = true, -- Spectral Bear
 [3125] = true, -- Veteran Adventurer's Loyal Companion
+[3130] = true, -- Veteran Adventurer's Loyal Companion
 },
 ["Foxes"] = {
 [656] = true, -- Llothien Prowler
@@ -596,6 +608,7 @@ ADDON.DB.Family = {
 [2199] = true, -- Blackrock Warsaber
 [2200] = true, -- Winterspring Frostsaber
 [2586] = true, -- Moonlit Nightsaber
+[2864] = true, -- Golden Sabercat
 },
 ["Stone Cats"] = {
 [421] = true, -- Winged Guardian
@@ -625,6 +638,7 @@ ADDON.DB.Family = {
 [2477] = true, -- Sha-Warped Riding Tiger
 [2638] = true, -- Celestial Riding Tiger
 [2725] = true, -- Felscorned Grandmaster's Companion
+[2995] = true, -- Striped Dawnsaber
 },
 },
 ["Crabs"] = {
@@ -1341,6 +1355,13 @@ ADDON.DB.Family = {
 [2681] = true, -- Bonesteed of Bloodshed
 [2682] = true, -- Bonesteed of Plague
 [2683] = true, -- Bonesteed of Oblivion
+[2918] = true, -- Green Skeletal Horse
+[2919] = true, -- Dark Skeletal Horse
+[2920] = true, -- Purple Skeletal Horse
+[2923] = true, -- Summon Warhorse
+[2996] = true, -- Ochre Skeletal Warhorse
+[3001] = true, -- Summon Forsaken Charger
+[3038] = true, -- Black Skeletal Horse
 },
 },
 ["Humanoids"] = {
@@ -1662,6 +1683,10 @@ ADDON.DB.Family = {
 [823] = true, -- Great Sunwalker Kodo
 [1201] = true, -- Frightened Kodo
 [1583] = true, -- Armored Siege Kodo
+[3037] = true, -- White Kodo
+[3067] = true, -- Pack Kodo
+[3089] = true, -- Lavender Kodo
+[3090] = true, -- Caravan Kodo
 },
 ["Mana Wyrm"] = {
 [1581] = true, -- Nether-Gorged Greatwyrm
