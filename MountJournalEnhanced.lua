@@ -69,6 +69,18 @@ local function CleanupDatabase()
     ADDON.DB.Family = intersectTableKeys(ADDON.DB.Family, mountIds)
     ADDON.DB.Restrictions = intersectTableKeys(ADDON.DB.Restrictions, mountIds)
     ADDON.DB.Tradable = intersectTableKeys(ADDON.DB.Tradable, mountIds)
+
+    if not ADDON.isRetail then
+        ADDON.DB.FeatsOfStrength = intersectTableKeys(ADDON.DB.FeatsOfStrength, mountIds)
+        ADDON.DB.Ignored = intersectTableKeys(ADDON.DB.Ignored, mountIds)
+
+        local spellIds = {}
+        for mountId, _ in pairs(mountIds) do
+            local _, spellId = C_MountJournal.GetMountInfoByID(mountId)
+            spellIds[spellId] = mountId
+        end
+        ADDON.DB.Source = intersectTableKeys(ADDON.DB.Source, spellIds)
+    end
 end
 
 local loggedIn = false

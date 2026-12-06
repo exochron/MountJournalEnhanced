@@ -15,7 +15,7 @@ local function replaceTextWithLinks()
     local mountId = ADDON.Api:GetSelected()
     local _, spellId, _, _, _, sourceType = C_MountJournal.GetMountInfoByID(mountId)
 
-    local achievementIds = ADDON.DB.Source.Achievement[spellId] or ADDON.DB.FeatsOfStrength[mountId]
+    local achievementIds = (ADDON.DB.Source.Achievement and ADDON.DB.Source.Achievement[spellId]) or ADDON.DB.FeatsOfStrength[mountId]
     if achievementIds and achievementIds ~= true then
         if type(achievementIds)=="number" then
             achievementIds = {achievementIds}

@@ -230,78 +230,62 @@ local function setLeftPadding(button)
 end
 
 local function setupSourceMenu(root)
-    local serverExpansion = GetClientDisplayExpansionLevel()
     local settings = ADDON.settings.filter[SETTING_SOURCE]
     local L = ADDON.L
 
     AddAllAndNone(root, settings)
 
-    local eventSettings = settings["World Event"]
-    local eventRoot
-    if ADDON.isClassic or ADDON.isRetail then
-        eventRoot = ADDON.UI.FDD:CreateFilterSubmenu(root, BATTLE_PET_SOURCE_7, 236552, eventSettings)
+    if ADDON.DB.Source["World Event"] then
+        local eventSettings = settings["World Event"]
+        local eventRoot = ADDON.UI.FDD:CreateFilterSubmenu(root, BATTLE_PET_SOURCE_7, 236552, eventSettings)
         AddAllAndNone(eventRoot, eventSettings)
+
+        local eventOrder = {
+            {index ="Timewalking", label=PLAYER_DIFFICULTY_TIMEWALKER, icon={5228749}},
+            {index ="Darkmoon Faire", label=CALENDAR_FILTER_DARKMOON, icon={134481}},
+            {index ="Plunderstorm", label=WOW_LABS_PRESENCE_GAME_MODE_BATTLE_ROYAL or L.EVENT_PLUNDERSTORM, icon={133168}},
+            {index ="Call of the Scarab", label=L.EVENT_SCARAB, icon={1574965, 20, 20, 0, 0.71, 0, 0.71}},
+            {index ="Lunar Festival", label=GetCategoryInfo(160), icon={236704}},
+            {index ="Love is in the Air", label=GetCategoryInfo(187), icon={368564}},
+            {index ="Noblegarden", label=GetCategoryInfo(159), icon={254858}},
+            {index ="Midsummer", label=GetCategoryInfo(161), icon={135263}},
+            {index ="Secrets of Azeroth", label=L.EVENT_SECRETS, icon={237387}},
+            {index ="Brewfest", label=GetCategoryInfo(162), icon={133201}},
+            {index ="Anniversary", label=GetCategoryInfo(15532), icon={1084434, 20, 20, 0, 0.71, 0, 0.71}},
+            {index ="Hallow's End", label=GetCategoryInfo(158), icon={236552}},
+            {index ="Feast of Winter Veil", label=GetCategoryInfo(156), icon={133202}},
+        }
+        for _, event in ipairs(eventOrder) do
+            if ADDON.DB.Source["World Event"][event.index] then
+                ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, event.label, event.index, eventSettings, settings), unpack(event.icon))
+            end
+        end
     end
 
-    if ADDON.isClassic then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, CALENDAR_FILTER_DARKMOON, "Darkmoon Faire", eventSettings, settings), 134481)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, L.EVENT_PLUNDERSTORM, "Plunderstorm", eventSettings, settings), 133168)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(187), "Love is in the Air", eventSettings, settings), 368564)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(159), "Noblegarden", eventSettings, settings), 254858)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(162), "Brewfest", eventSettings, settings), 133201)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(158), "Hallow's End", eventSettings, settings), 236552)
-    elseif ADDON.isRetail then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, PLAYER_DIFFICULTY_TIMEWALKER, "Timewalking", eventSettings, settings), 5228749)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, CALENDAR_FILTER_DARKMOON, "Darkmoon Faire", eventSettings, settings), 134481)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, WOW_LABS_PRESENCE_GAME_MODE_BATTLE_ROYAL, "Plunderstorm", eventSettings, settings), 133168)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, L.EVENT_SCARAB, "Call of the Scarab", eventSettings, settings), 1574965, 20, 20, 0, 0.71, 0, 0.71)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(160), "Lunar Festival", eventSettings, settings), 236704)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(187), "Love is in the Air", eventSettings, settings), 368564)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(159), "Noblegarden", eventSettings, settings), 254858)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(161), "Midsummer", eventSettings, settings), 135263)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, L.EVENT_SECRETS, "Secrets of Azeroth", eventSettings, settings), 237387)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(162), "Brewfest", eventSettings, settings), 133201)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(15532), "Anniversary", eventSettings, settings), 1084434, 20, 20, 0, 0.71, 0, 0.71)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(158), "Hallow's End", eventSettings, settings), 236552)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(eventRoot, GetCategoryInfo(156), "Feast of Winter Veil", eventSettings, settings), 133202)
-
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, GetCategoryInfo(15625), "Talebound", settings, true), 7815705)
-    end
-
-    if not ADDON.isForever then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_1, "Drop", settings, true), 133639)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_2, "Quest", settings, true), 236669)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_3, "Vendor", settings, true), 133784)
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_4, "Profession", settings, true), 136241)
-    end
-    ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, INSTANCE, "Instance", settings, true), 254650)
-    ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, REPUTATION, "Reputation", settings, true), 236681)
-    if not ADDON.isForever then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_6, "Achievement", settings, true), 255347)
-    end
-    if serverExpansion >= LE_EXPANSION_SHADOWLANDS then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, GetCategoryInfo(15441), "Covenants", settings, true), 3726261)
-    end
-    if serverExpansion >= LE_EXPANSION_BATTLE_FOR_AZEROTH then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, ISLANDS_HEADER, "Island Expedition", settings, true), 134269)
-    end
-    if serverExpansion >= LE_EXPANSION_WARLORDS_OF_DRAENOR then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, GARRISON_LOCATION_TOOLTIP, "Garrison", settings, true), 1005027)
-    end
-    ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, PVP, "PVP", settings, true), 132487)
-    ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, CLASS, "Class", settings, true), 626001)
-    if serverExpansion >= LE_EXPANSION_MISTS_OF_PANDARIA then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, L["Black Market"], "Black Market", settings, true), 626190)
-    end
-    if ADDON.isRetail  then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_12, "Trading Post", settings, true), 4696085)
-    end
-    ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_10, "Shop", settings, true), 1120721)
-    if not ADDON.isForever then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, BATTLE_PET_SOURCE_8, "Promotion", settings, true), 1418621)
-    end
-    if ADDON.isRetail then
-        ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, L.FILTER_RETIRED, "Unavailable", settings, true), 132293)
+    local sourceOrder = {
+        {index ="Talebound", label=GetCategoryInfo(15625), icon={7815705}},
+        {index ="Drop", label=BATTLE_PET_SOURCE_1, icon={133639}},
+        {index ="Quest", label=BATTLE_PET_SOURCE_2, icon={236669}},
+        {index ="Vendor", label=BATTLE_PET_SOURCE_3, icon={133784}},
+        {index ="Profession", label=BATTLE_PET_SOURCE_4, icon={136241}},
+        {index ="Instance", label=INSTANCE, icon={254650}},
+        {index ="Reputation", label=REPUTATION, icon={236681}},
+        {index ="Achievement", label=BATTLE_PET_SOURCE_6, icon={255347}},
+        {index ="Covenants", label=GetCategoryInfo(15441), icon={3726261}},
+        {index ="Island Expedition", label=ISLANDS_HEADER, icon={134269}},
+        {index ="Garrison", label=GARRISON_LOCATION_TOOLTIP, icon={1005027}},
+        {index ="PVP", label=PVP, icon={132487}},
+        {index ="Class", label=CLASS, icon={626001}},
+        {index ="Black Market", label=L["Black Market"], icon={626190}},
+        {index ="Trading Post", label=BATTLE_PET_SOURCE_12, icon={4696085}},
+        {index ="Shop", label=BATTLE_PET_SOURCE_10, icon={1120721}},
+        {index ="Promotion", label=BATTLE_PET_SOURCE_8, icon={1418621}},
+        {index ="Unavailable", label=L.FILTER_RETIRED, icon={132293}},
+    }
+    for _, source in ipairs(sourceOrder) do
+        if ADDON.DB.Source[source.index] then
+            ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, source.label, source.index, settings, true), unpack(source.icon))
+        end
     end
 end
 
