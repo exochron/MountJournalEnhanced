@@ -25,8 +25,8 @@ ADDON.DB.Source.Class[1296534] = true; -- Summon Forsaken Charger
 ADDON.DB.Source.Shop[1309208] = true; -- Cerulean Prideclaw
 ADDON.DB.Source.Shop[1309405] = true; -- Veteran Adventurer's Loyal Companion
 
---TODO: need filter
---ADDON.DB.Source.Other[1302661] = true; -- Spectral Bear (Legacy System)
+ADDON.DB.Source.Legacy = {}
+ADDON.DB.Source.Legacy[1302661] = true; -- Spectral Bear (Legacy System)
 
 -- see: https://www.wowhead.com/forever/items/miscellaneous/mounts?filter=181;1;0
 ADDON.DB.Source["Black Market"] = {

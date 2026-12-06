@@ -278,6 +278,7 @@ local function setupSourceMenu(root)
         {index ="Class", label=CLASS, icon={626001}},
         {index ="Black Market", label=L["Black Market"], icon={626190}},
         {index ="Trading Post", label=BATTLE_PET_SOURCE_12, icon={4696085}},
+        {index ="Legacy", label=LEGACY_CHALLENGE_FRAME_TITLE, icon={7960142, 20, 20, 0.2021484375, 0.298828125, 0.4609375, 0.59423828125}}, -- Legacy Perk system in Forever
         {index ="Shop", label=BATTLE_PET_SOURCE_10, icon={1120721}},
         {index ="Promotion", label=BATTLE_PET_SOURCE_8, icon={1418621}},
         {index ="Unavailable", label=L.FILTER_RETIRED, icon={132293}},
