@@ -1,9 +1,7 @@
 local _, ADDON = ...
 
 -- in Forever no mount has a sourceType set. so generic filter doesn't work.
-
 -- see: https://www.wowhead.com/forever/guide/collections/mounts-locations-appearances
-
 
 ADDON.DB.Source.Reputation[1286011] = true; -- Swift Empyrean Galestrider
 ADDON.DB.Source.Reputation[1286022] = true; -- Swift Stormy Galestrider
@@ -29,6 +27,11 @@ ADDON.DB.Source.Shop[1309405] = true; -- Veteran Adventurer's Loyal Companion
 
 --TODO: need filter
 --ADDON.DB.Source.Other[1302661] = true; -- Spectral Bear (Legacy System)
+
+-- see: https://www.wowhead.com/forever/items/miscellaneous/mounts?filter=181;1;0
+ADDON.DB.Source["Black Market"] = {
+    [30174] = true, -- Riding Turtle
+}
 
 -- see: https://www.wowhead.com/forever/items/miscellaneous/mounts?filter=86;11;0
 ADDON.DB.Source["Profession"] = {}

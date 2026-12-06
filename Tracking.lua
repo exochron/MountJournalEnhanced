@@ -110,7 +110,7 @@ local function parseLearnedDateForMount(mountId, achievementIds)
 end
 local function parseLearnedDates()
     if isEnabled() then
-        for spellId, achievementIds in pairs(ADDON.DB.Source.Achievement) do
+        for spellId, achievementIds in pairs(ADDON.DB.Source.Achievement or {}) do
             if achievementIds ~= true then
                 local mountId = C_MountJournal.GetMountFromSpell(spellId)
                 if type(achievementIds) == "number" then
