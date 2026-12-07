@@ -231,7 +231,11 @@ local function buildFamilyStrings(mountId)
         if type(firstKey) == "string" then
             for subFamily, subValues in pairs(values) do
                 if subValues[mountId] then
-                    result[#result + 1] = (ADDON.L[mainFamily] or mainFamily) .. " / " .. (ADDON.L[subFamily] or subFamily)
+                    if CountTable(values) == 1 then
+                        result[#result + 1] = ADDON.L[subFamily] or subFamily
+                    else
+                        result[#result + 1] = (ADDON.L[mainFamily] or mainFamily) .. " / " .. (ADDON.L[subFamily] or subFamily)
+                    end
                 end
             end
         end

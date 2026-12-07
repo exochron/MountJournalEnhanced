@@ -4,7 +4,6 @@ This is a list of ideas I'd like to add at some point.
 - [ ] /mountspecial and animation doesn't work
     - [ ] also keybinding 
 - [ ] use api to detect metric formating
-- [ ] show subfamily directly when only 1 subcategory for family filter
 - [ ] restyle pet assignment
 - optional:
     - [ ] reverse sort by rarity
