@@ -3,7 +3,6 @@ This is a list of ideas I'd like to add at some point.
 ### Road to Forever
 - [ ] /mountspecial and animation doesn't work
     - [ ] also keybinding 
-- [ ] changing favorites doesn't update UI immediately
 - [ ] use api to detect metric formating
 - [ ] show subfamily directly when only 1 subcategory for family filter
 - [ ] restyle pet assignment

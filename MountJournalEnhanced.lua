@@ -24,10 +24,13 @@ local function InitUI()
     EventRegistry:RegisterCallback("MountJournal.OnShow", updateUI, ADDON_NAME.."-show.update")
     ADDON.Events:RegisterFrameEventAndCallback("ZONE_CHANGED", updateUI, 'init')
     ADDON.Events:RegisterFrameEventAndCallback("ZONE_CHANGED_INDOORS", updateUI, 'init')
-    ADDON.Events:RegisterFrameEventAndCallback("MOUNT_JOURNAL_USABILITY_CHANGED", updateUI, 'init')
 
     -- MOUNT_JOURNAL_SEARCH_UPDATED is also triggered with favorite updates. Lags heavy when MJ is shown and profiles are switched.
     MountJournal:UnregisterEvent("MOUNT_JOURNAL_SEARCH_UPDATED")
+    ADDON.Events:RegisterCallback("OnFavoritesChanged", function()
+        MountJournal_UpdateMountList()
+    end, 'init')
+
     MountJournal.searchBox:SetScript("OnTextChanged", function()
         SearchBoxTemplate_OnTextChanged(MountJournal.searchBox)
         ADDON:FilterMounts()
