@@ -15,25 +15,32 @@ function ADDON.UI.FDD:AddFamilyMenu(root)
     local tInsert = table.insert
 
     local settings = ADDON.settings.filter.family
-    local sortedFamilies, hasSubFamilies = {}, {}
+    local sortedFamilies, hasSubFamilies, singleSubFamily = {}, {}, {}
 
     for family, mainConfig in pairs(ADDON.DB.Family) do
-        hasSubFamilies[family] = false
-        for _, subConfig in pairs(mainConfig) do
-            if type(subConfig) == "table" then
-                hasSubFamilies[family] = true
+        local subFamily, subConfig = next(mainConfig)
+        if type(subConfig) == "table" then
+            if CountTable(mainConfig) == 1 then
+                tInsert(sortedFamilies, subFamily)
+                singleSubFamily[subFamily] = family
             else
-                break
+                hasSubFamilies[family] = true
+                tInsert(sortedFamilies, family)
             end
+        else
+            tInsert(sortedFamilies, family)
         end
-        tInsert(sortedFamilies, family)
     end
     table.sort(sortedFamilies, function(a, b)
         return (L[a] or a) < (L[b] or b)
     end)
 
     for _, family in pairs(sortedFamilies) do
-        if hasSubFamilies[family] then
+        if singleSubFamily[family] then
+            local subfamily = family
+            family = singleSubFamily[family]
+            ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, L[subfamily] or subfamily, subfamily, settings[family], settings), GetIcon(family, subfamily))
+        elseif hasSubFamilies[family] then
             local subMenu = ADDON.UI.FDD:CreateFilterSubmenu(root, L[family] or family, GetIcon(family, next(ADDON.DB.Family[family])), settings[family])
             local sortedSubFamilies = {}
             for subfamily, _ in pairs(ADDON.DB.Family[family]) do
@@ -45,7 +52,6 @@ function ADDON.UI.FDD:AddFamilyMenu(root)
             for _, subfamily in pairs(sortedSubFamilies) do
                 ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(subMenu, L[subfamily] or subfamily, subfamily, settings[family], settings), GetIcon(family, subfamily))
             end
-
         else
             ADDON.UI.FDD:AddIcon(ADDON.UI.FDD:CreateFilter(root, L[family] or family, family, settings, true), GetIcon(family))
         end
