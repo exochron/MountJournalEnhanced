@@ -209,7 +209,7 @@ local function SortByRarity(mountIdA, mountIdB, nameA, nameB)
     local rarityA = LibMountsRarity:GetRarityByID(mountIdA)
     local rarityB = LibMountsRarity:GetRarityByID(mountIdB)
     if nil ~= rarityA and nil ~= rarityB and rarityA ~= rarityB then
-        return CheckDescending(rarityA > rarityB)
+        return CheckDescending(rarityA < rarityB)
     elseif nil ~= rarityA and nil == rarityB then
         return true
     elseif nil == rarityA and nil ~= rarityB then

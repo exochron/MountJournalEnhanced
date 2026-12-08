@@ -1,13 +1,9 @@
 This is a list of ideas I'd like to add at some point.
 
 ### Road to Forever
-- [ ] /mountspecial button and keybind doesn't work
-- [ ] restyle pet assignment
-- optional:
-    - [ ] reverse sort by rarity
-    - [ ] link/fill vendor + reputation mounts
-    - [ ] gamepad support?
-- tests in Retail & Classic
+- /mountspecial button and keybind doesn't work
+- link/fill vendor + reputation mounts
+- gamepad support?
 
 ### Todos
 - button to unwrap all mounts
