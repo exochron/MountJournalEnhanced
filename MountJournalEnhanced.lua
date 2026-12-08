@@ -48,6 +48,44 @@ function ADDON:ResetIngameFilter()
 end
 ADDON:ResetIngameFilter()
 
+-- Some mounts can have encrypted Assets. Here we check the FileId of the Icon. If the Texture doesn't load,
+-- it's probably encrypted. So we ignore the Mount.
+local function ignoreEncryptedMounts(files)
+    local mountId, fileId = next(files)
+    if not mountId then
+        return
+    end
+
+    local f = CreateFrame("Frame", nil, UIParent)
+    f:SetSize(1, 1)
+    f:SetPoint("TOPLEFT", UIParent, "TOPLEFT", -20) -- move offscreen so you shouldn't see it
+
+    local tex = f:CreateTexture()
+    tex:SetAllPoints()
+
+    local elapsed = 0
+    f:SetScript("OnUpdate", function (_, delta)
+        elapsed = elapsed + delta
+        if elapsed > 1 or tex:IsObjectLoaded() then
+            if not tex:IsObjectLoaded() then
+                ADDON.DB.Ignored[mountId] = true
+            end
+            tex:SetTexture(nil)
+
+            files[mountId] = nil
+            mountId, fileId = next(files)
+            if not mountId then
+                f:Hide()
+                return
+            end
+
+            elapsed = 0
+            tex:SetTexture(fileId)
+        end
+    end)
+    tex:SetTexture(fileId)
+    f:Show()
+end
 local function intersectTableKeys(tbl, keysToKeep)
     local result = {}
 
@@ -77,12 +115,16 @@ local function CleanupDatabase()
         ADDON.DB.FeatsOfStrength = intersectTableKeys(ADDON.DB.FeatsOfStrength, mountIds)
         ADDON.DB.Ignored = intersectTableKeys(ADDON.DB.Ignored, mountIds)
 
-        local spellIds = {}
+        local spellIds, iconsToCheck = {}, {}
         for mountId, _ in pairs(mountIds) do
-            local _, spellId = C_MountJournal.GetMountInfoByID(mountId)
+            local _, spellId, icon, _, _, _, _, _, _, shouldHideOnChar = C_MountJournal.GetMountInfoByID(mountId)
             spellIds[spellId] = mountId
+            if shouldHideOnChar and mountId > 3000 then
+                iconsToCheck[mountId] = icon
+            end
         end
         ADDON.DB.Source = intersectTableKeys(ADDON.DB.Source, spellIds)
+        ignoreEncryptedMounts(iconsToCheck)
     end
 end
 

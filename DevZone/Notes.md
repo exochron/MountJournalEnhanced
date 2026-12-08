@@ -1,15 +1,13 @@
 This is a list of ideas I'd like to add at some point.
 
 ### Road to Forever
-- [ ] /mountspecial and animation doesn't work
-    - [ ] also keybinding 
-- [ ] use api to detect metric formating
+- [ ] /mountspecial button and keybind doesn't work
 - [ ] restyle pet assignment
 - optional:
     - [ ] reverse sort by rarity
-    - [ ] autoignore encrypted mounts
     - [ ] link/fill vendor + reputation mounts
     - [ ] gamepad support?
+- tests in Retail & Classic
 
 ### Todos
 - button to unwrap all mounts

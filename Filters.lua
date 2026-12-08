@@ -1,13 +1,5 @@
 local _, ADDON = ...
 
-local FamilyDB = ADDON.DB.Family
-local SourceDB = ADDON.DB.Source
-local ExpansionDB = ADDON.DB.Expansion
-local TypeDB = ADDON.DB.Type
-local TradableDB = ADDON.DB.Tradable
-local IgnoredDB = ADDON.DB.Ignored
-local RecentDB = ADDON.DB.Recent
-local ColorsDB = ADDON.DB.Colors
 local LibMountsRarity
 
 local cachedColor, cachedColorResults = {}, {}
@@ -38,7 +30,7 @@ end
 local function FilterByFamilyName(searchString, mountId)
     if ADDON.settings.searchInFamilyName then
         local L = ADDON.L
-        for topFamily, topItems in pairs(FamilyDB) do
+        for topFamily, topItems in pairs(ADDON.DB.Family) do
             if topItems[mountId] and strfind((L[topFamily] or topFamily):lower(), searchString, 1, true) ~= nil then
                 return true
             end
@@ -76,7 +68,7 @@ local function FilterUserHiddenMounts(spellId)
     return ADDON.settings.filter.hidden or not ADDON.settings.hiddenMounts[spellId]
 end
 local function FilterIngameHiddenMounts(shouldHideOnChar, mountId)
-    return not shouldHideOnChar or (ADDON.settings.filter.hiddenIngame and not IgnoredDB[mountId])
+    return not shouldHideOnChar or (ADDON.settings.filter.hiddenIngame and not ADDON.DB.Ignored[mountId])
 end
 
 local function FilterFavoriteMounts(mountId)
@@ -88,14 +80,14 @@ local function FilterUsableMounts(isUsable)
 end
 
 local function FilterTradableMounts(mountId)
-    return not ADDON.settings.filter.onlyTradable or TradableDB[mountId]
+    return not ADDON.settings.filter.onlyTradable or ADDON.DB.Tradable[mountId]
 end
 
 local function FilterRecentMounts(mountId)
     return ADDON.isClassic or ADDON.isForever
             or not ADDON.settings.filter.onlyRecent
-            or (RecentDB.minID <= mountId and not tContains(RecentDB.blacklist, mountId))
-            or tContains(RecentDB.whitelist, mountId)
+            or (ADDON.DB.Recent.minID <= mountId and not tContains(ADDON.DB.Recent.blacklist, mountId))
+            or tContains(ADDON.DB.Recent.whitelist, mountId)
 end
 
 local function FilterCollectedMounts(collected)
@@ -120,7 +112,7 @@ local function FilterByColor(mountID)
     end
 
     local squaredDistance = 10000 -- =100*100 needs probably more fine tuning
-    local mountColors = ColorsDB[mountID]
+    local mountColors = ADDON.DB.Colors[mountID]
     if mountColors then
         for _, mountColor in pairs(mountColors) do
             local dr = mountColor[1] - filter[1]
@@ -236,13 +228,13 @@ local function FilterBySource(mountId, spellId, sourceType, preparedSettings, fr
 
     local fallback = fromTest or false
     for source, value in pairs(ADDON.settings.filter.source) do
-        if SourceDB[source] and ((
-                SourceDB[source]["sourceType"] and tContains(SourceDB[source]["sourceType"], sourceType)
+        if ADDON.DB.Source[source] and ((
+            ADDON.DB.Source[source]["sourceType"] and tContains(ADDON.DB.Source[source]["sourceType"], sourceType)
         ) or (
-                SourceDB[source]["filterFunc"] and SourceDB[source]["filterFunc"](mountId)
+            ADDON.DB.Source[source]["filterFunc"] and ADDON.DB.Source[source]["filterFunc"](mountId)
         )) then
             if value then
-                SourceDB[source][spellId] = true
+                ADDON.DB.Source[source][spellId] = true
                 return true
             else
                 fallback = false
@@ -267,9 +259,9 @@ local function FilterByExpansion(mountId, preparedSettings)
     end
 
     for expansion, value in pairs(ADDON.settings.filter.expansion) do
-        if ExpansionDB[expansion] and
-                ExpansionDB[expansion]["minID"] <= mountId and
-                mountId <= ExpansionDB[expansion]["maxID"] then
+        if ADDON.DB.Expansion[expansion] and
+            ADDON.DB.Expansion[expansion]["minID"] <= mountId and
+                mountId <= ADDON.DB.Expansion[expansion]["maxID"] then
             return value
         end
     end
@@ -290,9 +282,9 @@ local function FilterByType(mountID, preparedSettings)
 
     local result
     for category, value in pairs(ADDON.settings.filter.mountType) do
-        if TypeDB[category] and
-                TypeDB[category].typeIDs and
-                tContains(TypeDB[category].typeIDs, mountType) then
+        if ADDON.DB.Type[category] and
+            ADDON.DB.Type[category].typeIDs and
+                tContains(ADDON.DB.Type[category].typeIDs, mountType) then
             result = result or value
         end
     end
@@ -348,22 +340,22 @@ function ADDON:FilterMounts(fromTest)
     else
         local allSettingsSource, preparedSource = CheckAllSettings(ADDON.settings.filter.source)
         if not allSettingsSource then
-            preparedSource = prepareSettings(ADDON.settings.filter.source, SourceDB)
+            preparedSource = prepareSettings(ADDON.settings.filter.source, ADDON.DB.Source)
         end
 
         local allSettingsType, preparedTypes = CheckAllSettings(ADDON.settings.filter.mountType)
         if not allSettingsType then
-            preparedTypes = prepareSettings(ADDON.settings.filter.mountType, TypeDB)
+            preparedTypes = prepareSettings(ADDON.settings.filter.mountType, ADDON.DB.Type)
         end
 
         local allSettingsFamily, preparedFamily = CheckAllSettings(ADDON.settings.filter.family)
         if not allSettingsFamily then
-            preparedFamily = prepareSettings(ADDON.settings.filter.family, FamilyDB)
+            preparedFamily = prepareSettings(ADDON.settings.filter.family, ADDON.DB.Family)
         end
 
         local allSettingsExpansion, preparedExpansion = CheckAllSettings(ADDON.settings.filter.expansion)
         if not allSettingsExpansion then
-            preparedExpansion = prepareSettings(ADDON.settings.filter.expansion, ExpansionDB)
+            preparedExpansion = prepareSettings(ADDON.settings.filter.expansion, ADDON.DB.Expansion)
         end
 
         local allSettingsRarity = CheckAllSettings(ADDON.settings.filter.rarity)
