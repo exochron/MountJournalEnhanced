@@ -36,7 +36,7 @@ Database\restrictions.db.lua
 Database\sources.db.lua [ExcludeLoadGameType forever]
 Database\tradable.db.lua
 Database\classic.db.lua [AllowLoadGameType classic]
-Database\forever.db.lua [AllowLoadGameType forever]
+Database\forever.db.lua [AllowLoadGameType forever][ExcludeLoadGameType classic]
 
 PlayerConditions.lua
 Filters.lua

@@ -14,8 +14,7 @@ ADDON.DB.Source.Profession[75596] = true; -- Frosty Flying Carpet
 ADDON.DB.Source.Profession[84751] = true; -- Fossilized Raptor
 ADDON.DB.Source.Profession[92155] = true; -- Ultramarine Qiraji Battle Tank
 ADDON.DB.Source.Profession[93326] = true; -- Sandstone Drake
-ADDON.DB.Source.Profession[120043] = true; -- Jeweled Ony Panther
-ADDON.DB.Source.Profession[121820] = true; -- Obsidian Nightwing
+ADDON.DB.Source.Profession[120043] = true; -- Jeweled Onyx Panther
 ADDON.DB.Source.Profession[121836] = true; -- Sapphire Panther
 ADDON.DB.Source.Profession[121837] = true; -- Jade Panther
 ADDON.DB.Source.Profession[121839] = true; -- Sunstone Panther
@@ -102,16 +101,28 @@ ADDON.DB.Source.Shop[1318279] = true; -- Cerulean Drake
 
 ADDON.DB.Source.Achievement[1247591] = 60901; -- Celestial Riding Crane
 ADDON.DB.Source.Achievement[1298510] = 62059; -- Reins of the Fire Drake
+ADDON.DB.Source.Drop[123182] = true; -- White Riding Yak
+ADDON.DB.Source.Drop[127209] = true; -- Black Riding Yak
+ADDON.DB.Source.Drop[127213] = true; -- Brown Riding Yak
+ADDON.DB.Source.Drop[127271] = true; -- Crimson Water Strider
 ADDON.DB.Source.Drop[1247596] = true; -- Celestial Riding Serpent
 ADDON.DB.Source.Drop[1247597] = true; -- Celestial Riding Ox
 ADDON.DB.Source.Drop[1247598] = true; -- Celestial Riding Tiger
 ADDON.DB.Source.Reputation[127272] = true; -- Orange Water Strider
 ADDON.DB.Source.Reputation[127274] = true; -- Jade Water Strider
 ADDON.DB.Source.Reputation[127278] = true; -- Golden Water Strider
+ADDON.DB.Source.Reputation[127165] = true; -- Heavenly Jade Cloud Serpent
 ADDON.DB.Source.Vendor[1298512] = true; -- Stormcrow
 ADDON.DB.Source.Vendor[1298515] = true; -- Spectral Gryphon
 ADDON.DB.Source.Vendor[1298516] = true; -- Spectral Wind Rider
 ADDON.DB.Source.Vendor[1302506] = true; -- Frostwyrm
+
+ADDON.DB.Source["World Event"].Timewalking = nil
+ADDON.DB.Source["Garrison"] = nil
+ADDON.DB.Source["Trading Post"] = nil
+ADDON.DB.Source["Unavailable"][123182] = nil
+ADDON.DB.Source["Unavailable"][127209] = nil
+ADDON.DB.Source["Unavailable"][127213] = nil
 
 -- classics keeps mostly old mount Ids. meaning we have to add newer mounts manually
 --ADDON.DB.Expansion[0][1843] = true; -- Tiger
@@ -155,3 +166,11 @@ ADDON.DB.Ignored[1767] = true; -- Wooly White Rhino
 ADDON.DB.Ignored[1768] = true; -- X-51 Nether-Rocket
 
 ADDON.DB.Ignored[1843] = true; -- Tiger
+
+-- some mounts only got later into the game via timewalking etc.
+ADDON.DB.Ignored[293] = true; -- Black Dragonhawk Mount
+ADDON.DB.Ignored[552] = true; -- Iron Warhorse
+-- and some are actually available
+ADDON.DB.Ignored[462] = nil; -- White Riding Yak
+ADDON.DB.Ignored[484] = nil; -- Black Riding Yak
+ADDON.DB.Ignored[485] = nil; -- Brown Riding Yak

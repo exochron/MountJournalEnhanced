@@ -43,7 +43,7 @@ local function checkDBForOldMountIds(tbl, index)
 end
 
 local function searchRetiredMountsInCurrentSources()
-    for spellId, _ in pairs(ADDON.DB.Source.Unavailable) do
+    for spellId, _ in pairs(ADDON.DB.Source.Unavailable or {}) do
         for sourceKey, sourceList in pairs(ADDON.DB.Source) do
             if sourceKey ~= "Unavailable" and sourceList[spellId] ~= nil then
                 print(sourceKey..": found retired mount: "..spellId)
@@ -76,8 +76,8 @@ local function testDatabase()
         checkDBForOldMountIds(ADDON.DB.Type, "Type")
         checkDBForOldMountIds(ADDON.DB.Ignored, "Ignored")
 
-        searchRetiredMountsInCurrentSources()
     end
+    searchRetiredMountsInCurrentSources()
 end
 
 local function checkMissingFamilyLocalisations()
