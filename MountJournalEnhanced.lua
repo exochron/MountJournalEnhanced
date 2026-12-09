@@ -90,13 +90,13 @@ local function intersectTableKeys(tbl, keysToKeep)
     local result = {}
 
     for key, val in pairs(tbl) do
-        if type(key) == "string" and type(val) == "table" then
+        if nil ~= keysToKeep[key] then
+            result[key] = val
+        elseif type(key) == "string" and type(val) == "table" then
             local subResult = intersectTableKeys(val, keysToKeep)
             if not TableIsEmpty(subResult) then
                 result[key] = subResult
             end
-        elseif nil ~= keysToKeep[key] then
-            result[key] = val
         end
     end
 
@@ -105,6 +105,11 @@ end
 local function CleanupDatabase()
     local mountIds = C_MountJournal.GetMountIDs()
     mountIds = CopyValuesAsKeys(mountIds)
+    if not ADDON.isRetail then
+        ADDON.DB.Ignored = intersectTableKeys(ADDON.DB.Ignored, mountIds)
+    end
+    mountIds = tFilter(mountIds, function(mountId) return not ADDON.DB.Ignored[mountId] end, false)
+
     ADDON.DB.Colors = intersectTableKeys(ADDON.DB.Colors, mountIds)
     ADDON.DB.Customization = intersectTableKeys(ADDON.DB.Customization, mountIds)
     ADDON.DB.Family = intersectTableKeys(ADDON.DB.Family, mountIds)
@@ -113,17 +118,16 @@ local function CleanupDatabase()
 
     if not ADDON.isRetail then
         ADDON.DB.FeatsOfStrength = intersectTableKeys(ADDON.DB.FeatsOfStrength, mountIds)
-        ADDON.DB.Ignored = intersectTableKeys(ADDON.DB.Ignored, mountIds)
 
-        local spellIds, iconsToCheck = {}, {}
+        local keysToCheck, iconsToCheck = {sourceType = true, filterFunc = true}, {}
         for mountId, _ in pairs(mountIds) do
             local _, spellId, icon, _, _, _, _, _, _, shouldHideOnChar = C_MountJournal.GetMountInfoByID(mountId)
-            spellIds[spellId] = mountId
-            if shouldHideOnChar and mountId > 3000 then
+            keysToCheck[spellId] = true
+            if shouldHideOnChar and mountId > 2700 then
                 iconsToCheck[mountId] = icon
             end
         end
-        ADDON.DB.Source = intersectTableKeys(ADDON.DB.Source, spellIds)
+        ADDON.DB.Source = intersectTableKeys(ADDON.DB.Source, keysToCheck)
         ignoreEncryptedMounts(iconsToCheck)
     end
 end
