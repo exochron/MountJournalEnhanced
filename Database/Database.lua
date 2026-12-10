@@ -2,20 +2,12 @@ local _, ADDON = ...
 
 ADDON.DB = {}
 
-local build = select(4, GetBuildInfo())
-if build < 120107 then
-    ADDON.DB.Recent = {
-        ["minID"] = 3137,
-        ["blacklist"] = {},
-        ["whitelist"] = {2649, 2698, 2981,3034, 3066, 2781},
-    }
-else
-    ADDON.DB.Recent = {
-        ["minID"] = 3161,
-        ["blacklist"] = {},
-        ["whitelist"] = {2187,2481,2494,2521,2927,2581,3000,3133,3134,3135,3136},
-    }
-end
+--local build = select(4, GetBuildInfo())
+ADDON.DB.Recent = {
+    ["minID"] = 3161,
+    ["blacklist"] = {},
+    ["whitelist"] = {2187,2481,2494,2521,2927,2581,3000,3133,3134,3135,3136},
+}
 
 ADDON.DB.Source = {
     ["Talebound"] = {
@@ -1136,21 +1128,19 @@ ADDON.DB.Source = {
         [1261298] = 61584, -- Crimson Dragonhawk - Midnight Glyph Hunter
         [1261338] = 42703, -- Preyseeker's Nightmare - Prey: Nightmare Mode III
         [1261349] = 61906, -- Giganto Manis - Glory of the Midnight Delver
-        [1264184] = 61463, -- Spawn of Vyranoth - Master of the Turbulent Timeways V
         [1266703] = 62385, -- Lab-grown Stormray - Staring Into The Void
         [1266980] = 61380, -- Tenebrous Harrower - Glory of the Midnight Raider
-        [1268949] = 61799, -- Arcanovoid Construct - Let Me Solo Him: Nullaeus
         [1270673] = 61263, -- Vivacious Chloroceros - Treasures of Harandar
         [1276650] = {62103,62096}, -- Anu'shalla, Shadow's Guidance - Insurmountable Collection
         [1297220] = 63254, -- Crimson Venomfang - Glory of the Venomous Raider
         [1297224] = 63359, -- Auriferous Venomfang - Treasures of the Coiled Isle
-        [1297404] = 63333, -- Apophic Soul Crusher - Let Me Solo Him: Azta'rec
         [1301070] = 62447, -- Breath of Blight - Midnight Keystone Master: Season Two
         [1301074] = 62449, -- Breath of Ruin - Midnight Keystone Legend: Season Two
         [1299965] = 63653, -- Emerald Skyfang - Pro Poison Patroller
         [1300777] = 63630, -- Venomous Coiler - Assault the Vault
         [1301775] = 63104, -- Umbral Ashes - Umbral Champion: Midnight Season 1
         [1314715] = 63715, -- Loa-Blessed Wayfarer - Let Me Solo Him: Kindo'jan
+        [1323203] = 64207, -- Markeet of the Infinite - Master of the Turbulent Timeways VI
 
         ------------------------------
         -- Alliance ------------------
@@ -1777,6 +1767,7 @@ ADDON.DB.FeatsOfStrength = {
     [2801] = 61188, -- Galactic Gladiator's Goredrake - Gladiator: Midnight Season One
     [2842] = 61799, -- Arcanovoid Construct - Let Me Solo Him: Nullaeus
     [2806] = 61463, -- Spawn of Vyranoth - Master of the Turbulent Timeways V
+    [3029] = 63333, -- Apophic Soul Crusher - Let Me Solo Him: Azta'rec
     [3069] = 63104, -- Umbral Ashes - Umbral Champion: Midnight Season 1
 }
 
@@ -2009,9 +2000,6 @@ ADDON.DB.Ignored = {
     [333] = true, -- Magic Rooster
     [334] = true, -- Magic Rooster
     [335] = true, -- Magic Rooster
-    [462] = true, -- White Riding Yak
-    [484] = true, -- Black Riding Yak
-    [485] = true, -- Brown Riding Yak
     [776] = true, -- Swift Spectral Rylak
     [1269] = true, -- Swift Spectral Fathom Ray
     [1578] = true, -- DNT Test Mount JZB
