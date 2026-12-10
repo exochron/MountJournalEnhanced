@@ -170,7 +170,3 @@ ADDON.DB.Ignored[1843] = true; -- Tiger
 -- some mounts only got later into the game via timewalking etc.
 ADDON.DB.Ignored[293] = true; -- Black Dragonhawk Mount
 ADDON.DB.Ignored[552] = true; -- Iron Warhorse
--- and some are actually available
-ADDON.DB.Ignored[462] = nil; -- White Riding Yak
-ADDON.DB.Ignored[484] = nil; -- Black Riding Yak
-ADDON.DB.Ignored[485] = nil; -- Brown Riding Yak

@@ -267,9 +267,12 @@ ADDON.DB.Source["Unavailable"] = {
 [1255480] = true, -- Felscorned Netherlord's Dreadsteed
 [1255482] = true, -- Felscorned War Wyrm
 [1262840] = true, -- Galactic Gladiator's Goredrake
+[1264184] = true, -- Spawn of Vyranoth - Master of the Turbulent Timeways V
+[1268949] = true, -- Arcanovoid Construct - Let Me Solo Him: Nullaeus
 [1270520] = true, -- Fluffy Comfy Flying Quilt
 [1272988] = true, -- Inarius' Charger
 [1282471] = true, -- Magister's Spell Bee
+[1297404] = true, -- Apophic Soul Crusher - Let Me Solo Him: Azta'rec
 }
 
 MergeTable(ADDON.DB.Source.Drop, {
