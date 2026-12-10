@@ -55,7 +55,9 @@ renderToolbar = function()
             local index = button:GetAttribute("MJE_ToolbarIndex") or "none"
             local shouldShow = ADDON.settings.ui.toolbarButtons[index]
             shouldShow = shouldShow or nil == shouldShow
-            button:SetShown(shouldShow)
+            if shouldShow ~= button:IsShown() and (not button:IsProtected() or not InCombatLockdown()) then
+                button:SetShown(shouldShow)
+            end
             return shouldShow
         end, true)
 
