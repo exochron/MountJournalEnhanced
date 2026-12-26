@@ -3,24 +3,9 @@ local _, ADDON = ...
 -- in classic no mount has a sourceType set. so generic filter doesn't work.
 -- => add manually for professions, shop and tcg :(
 
-ADDON.DB.Source.Profession[44151] = true; -- Turbo-Charged Flying Machine
-ADDON.DB.Source.Profession[44153] = true; -- Flying Machine
-ADDON.DB.Source.Profession[55531] = true; -- Mechano-Hog
-ADDON.DB.Source.Profession[60424] = true; -- Mekgineer's Chopper
-ADDON.DB.Source.Profession[61309] = true; -- Magnificent Flying Carpet
-ADDON.DB.Source.Profession[61451] = true; -- Flying Carpet
 ADDON.DB.Source.Profession[64731] = true; -- Sea Turtle
-ADDON.DB.Source.Profession[75596] = true; -- Frosty Flying Carpet
 ADDON.DB.Source.Profession[84751] = true; -- Fossilized Raptor
 ADDON.DB.Source.Profession[92155] = true; -- Ultramarine Qiraji Battle Tank
-ADDON.DB.Source.Profession[93326] = true; -- Sandstone Drake
-ADDON.DB.Source.Profession[120043] = true; -- Jeweled Onyx Panther
-ADDON.DB.Source.Profession[121836] = true; -- Sapphire Panther
-ADDON.DB.Source.Profession[121837] = true; -- Jade Panther
-ADDON.DB.Source.Profession[121839] = true; -- Sunstone Panther
-ADDON.DB.Source.Profession[126507] = true; -- Depleted-Kyparium Rocket
-ADDON.DB.Source.Profession[126508] = true; -- Geosynchronous World Spinner
-ADDON.DB.Source.Profession[134359] = true; -- Sky Golem
 
 ADDON.DB.Source.Promotion[42776] = true; -- Spectral Tiger
 ADDON.DB.Source.Promotion[42777] = true; -- Swift Spectral Tigher

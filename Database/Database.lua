@@ -456,7 +456,6 @@ ADDON.DB.Source = {
     ["Profession"] = {
         sourceType = { 4 },
         [30174] = true, -- Riding Turtle
-        [121838] = true, -- Ruby Panther
     },
 
     ["Instance"] = {

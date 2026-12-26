@@ -114,7 +114,7 @@ local function InitMountButton(button, elementData)
         MountJournalMountButton_UpdateTooltip(button);
     end
 
-	if InputUtil.IsGamepadUIEnabled() then
+	if InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled() then
 		SmartNavigation_ClearJumpNavigationOverrides(button.DragButton);
 
 		SmartNavigation_AddIgnoreInputNavigationOverride(button.DragButton, SMART_NAV_INPUT_DIRECTION.UP);

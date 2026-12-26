@@ -16,7 +16,7 @@ local function replaceTextWithLinks()
     local _, spellId, _, _, _, sourceType = C_MountJournal.GetMountInfoByID(mountId)
 
     local achievementIds = (ADDON.DB.Source.Achievement and ADDON.DB.Source.Achievement[spellId]) or ADDON.DB.FeatsOfStrength[mountId]
-    if achievementIds and achievementIds ~= true then
+    if not ADDON.isForever and achievementIds and achievementIds ~= true then
         if type(achievementIds)=="number" then
             achievementIds = {achievementIds}
         end
@@ -61,8 +61,10 @@ local function replaceTextWithLinks()
         end
 
     elseif ADDON.DB.Source.Instance[spellId] and ADDON.DB.Source.Instance[spellId] ~= true then
-        -- no encounter links in classic yet
         local _, _, sourceText = C_MountJournal.GetMountInfoExtraByID(mountId)
+        if sourceText == "" then
+            sourceText = "|cffffd000"..INSTANCE..":|r "
+        end
         local encounterId = ADDON.DB.Source.Instance[spellId][1]
         local difficultyId = ADDON.DB.Source.Instance[spellId][2]
         local name = EJ_GetEncounterInfo(encounterId)
@@ -70,6 +72,18 @@ local function replaceTextWithLinks()
             local link = C_EncounterJournal.GetEncounterJournalLink(1, encounterId, name, difficultyId)
             updateSourceText(link, sourceText)
         end
+    elseif ADDON.DB.Source.Profession and ADDON.DB.Source.Profession[spellId] and ADDON.DB.Source.Profession[spellId] ~= true then
+        local _, _, sourceText = C_MountJournal.GetMountInfoExtraByID(mountId)
+        if sourceText == "" then
+            sourceText = "|cffffd000"..BATTLE_PET_SOURCE_4..":|r "
+        end
+
+        local recipeSpellId = ADDON.DB.Source.Profession[spellId]
+
+        local link = C_TradeSkillUI.GetRecipeLink and C_TradeSkillUI.GetRecipeLink(recipeSpellId)
+            or C_Spell.GetSpellLink(recipeSpellId)
+        updateSourceText(link, sourceText)
+
     elseif ADDON.DB.Source.Shop[spellId] or sourceType == 10 then
         -- https://warcraft.wiki.gg/wiki/Hyperlinks#storecategory can only open to certain categories. mounts are not among them yet. (see: SetItemRef)
         local text = "|cffffd000|Hstorecategory:services|h["..BATTLE_PET_SOURCE_10.."]|h|r"

@@ -29,7 +29,9 @@ ADDON.DB.Source.Legacy = {}
 ADDON.DB.Source.Legacy[1302661] = true; -- Spectral Bear (Legacy System)
 
 -- see: https://www.wowhead.com/forever/items/miscellaneous/mounts?filter=181;1;0
+-- https://www.wowhead.com/forever/npc=263326/madam-swyndle#comments
 ADDON.DB.Source["Black Market"] = {
+    [17481] = true, -- Rivendare's Deathcharger
     [30174] = true, -- Riding Turtle
 }
 
