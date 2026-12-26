@@ -153,11 +153,17 @@ local function SetupExtras(button)
                 local mountLink = ADDON.Api:GetMountLink(parent.spellID);
                 insertChatLink(mountLink);
             else
-                ADDON.Api:PickupByID(parent.mountID)
+                if not InCombatLockdown() then
+                    ClearCursor()
+                    C_Spell.PickupSpell(parent.spellID)
+                end
             end
         end)
         button.DragButton:SetScript("OnDragStart", function(self)
-            ADDON.Api:PickupByID(self:GetParent().mountID)
+            if not InCombatLockdown() then
+                ClearCursor()
+                C_Spell.PickupSpell(self:GetParent().spellID)
+            end
         end)
         button:HookScript("OnDoubleClick", function(sender, clickButton)
             if clickButton == "LeftButton" then
