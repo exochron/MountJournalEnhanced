@@ -46,7 +46,18 @@ local function keepCameraValuesInBound()
     -- same could be done with roll. but that's not necessary for the mount display.
 end
 
+-- Update mount list when entering combat while journal is shown, so that list items get shown as disabled.
+local function updateJournalWhenEnteringCombat()
+    MountJournal:RegisterEvent("PLAYER_REGEN_DISABLED")
+    MountJournal:HookScript("OnEvent", function(self, event, ...)
+        if event == "PLAYER_REGEN_DISABLED" then
+            MountJournal_FullUpdate(self, true)
+        end
+    end)
+end
+
 ADDON.Events:RegisterCallback("loadUI", function()
     fixInitialRiderBlend()
     keepCameraValuesInBound()
+    updateJournalWhenEnteringCombat()
 end, "blizz plz fix")
