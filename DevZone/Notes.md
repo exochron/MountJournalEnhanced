@@ -3,10 +3,13 @@ This is a list of ideas I'd like to add at some point.
 ### Road to Forever
 - /mountspecial button and keybind doesn't work
 - link/fill vendor + reputation mounts
-- gamepad support?
+- gamepad support!
+- parse tradeskills to collect profession mounts in classic ( + forever?)
 
 ### Todos
 - button to unwrap all mounts
+- mount special animations for rider (see Grrlocs)
+- support mount pickup in combat
 - Minimap icons for LDB plugins
 - (item info instead of tradable db)
 - Move DRIVE toolbar button as dropdown under settings

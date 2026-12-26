@@ -2,20 +2,6 @@ local _, ADDON = ...
 
 ADDON.Api = {}
 
-function ADDON.Api:MountIdToOriginalIndex(mountId)
-    ADDON:ResetIngameFilter()
-
-    local count = C_MountJournal.GetNumDisplayedMounts()
-    for i = 1, count do
-        local displayedMountId = C_MountJournal.GetDisplayedMountID(i)
-        if displayedMountId == mountId then
-            return i
-        end
-    end
-
-    return nil
-end
-
 function ADDON.Api:GetMountInfoByID(mountId)
     local creatureName, spellId, icon, active, isUsable, sourceType, isFavorite, isFaction, faction, hideOnChar, isCollected, mountID, isSteadyFlight, a, b, c, d, e, f, g, h = C_MountJournal.GetMountInfoByID(mountId)
     isUsable = isUsable and C_Spell.IsSpellUsable(spellId)
@@ -32,12 +18,6 @@ function ADDON.Api:GetMountLink(spellId)
     end
 
     return link
-end
-function ADDON.Api:PickupByID(mountId, ...)
-    local index = ADDON.Api:MountIdToOriginalIndex(mountId)
-    if index then
-        return C_MountJournal.Pickup(index, ...)
-    end
 end
 
 --region favorites
