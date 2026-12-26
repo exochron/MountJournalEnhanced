@@ -8,6 +8,16 @@ ADDON.UI:RegisterUIOverhaulCallback(function(frame)
     end
 end)
 
+local function IsPlayerMounted()
+    if ADDON:IsPlayerMounted() then
+        return true
+    end
+
+    -- shaman and druid travel forms
+    local formId = GetShapeshiftFormID()
+    return formId == 3 or formId == 16 or formId == 27 or formId == 29
+end
+
 local function BuildButton()
 
     local frame = CreateFrame("Button", "MJEMountSpecialButton", nil, "InsecureActionButtonTemplate,UIPanelButtonNoTooltipTemplate")
@@ -38,14 +48,21 @@ local function BuildButton()
 
     frame:RegisterEvent("PLAYER_REGEN_DISABLED")
     frame:RegisterEvent("PLAYER_REGEN_ENABLED")
+    frame:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
     frame:SetScript("OnEvent", function(self, event)
         if event =="PLAYER_REGEN_DISABLED" then
             self:Disable()
-        elseif event =="PLAYER_REGEN_ENABLED" and ADDON:IsPlayerMounted() then
+        elseif event =="PLAYER_REGEN_ENABLED" and IsPlayerMounted() then
             self:Enable()
+        elseif event =="UPDATE_SHAPESHIFT_FORM" and not InCombatLockdown() then
+            if IsPlayerMounted() then
+                self:Enable()
+            else
+                self:Disable()
+            end
         end
     end)
-    if not ADDON:IsPlayerMounted() then
+    if not IsPlayerMounted() then
         frame:Disable()
     end
 
