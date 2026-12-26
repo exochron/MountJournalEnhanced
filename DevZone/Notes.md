@@ -4,7 +4,6 @@ This is a list of ideas I'd like to add at some point.
 - /mountspecial button and keybind doesn't work
 - link/fill vendor + reputation mounts
 - gamepad support!
-- parse tradeskills to collect profession mounts in classic ( + forever?)
 
 ### Todos
 - button to unwrap all mounts

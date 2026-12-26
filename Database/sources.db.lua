@@ -1,5 +1,56 @@
 local _, ADDON = ...
 
+MergeTable(ADDON.DB.Source.Profession, {
+    [44151] = 44157, -- Turbo-Charged Flying Machine
+    [44153] = 44155, -- Flying Machine
+    [55531] = 60866, -- Mechano-Hog
+    [60424] = 60867, -- Mekgineer's Chopper
+    [61309] = 60971, -- Magnificent Flying Carpet
+    [61451] = 60969, -- Flying Carpet
+    [75596] = 75597, -- Frosty Flying Carpet
+    [93326] = 93328, -- Sandstone Drake
+    [120043] = 120045, -- Jeweled Onyx Panther
+    [121836] = 121842, -- Sapphire Panther
+    [121837] = 121844, -- Jade Panther
+    [121838] = 121841, -- Ruby Panther
+    [121839] = 121843, -- Sunstone Panther
+    [126507] = 127138, -- Depleted-Kyparium Rocket
+    [126508] = 127139, -- Geosynchronous World Spinner
+    [134359] = 139192, -- Sky Golem
+    [169952] = 168850, -- Creeping Carpet
+    [171844] = 171291, -- Dustmane Direwolf
+    [213209] = 213916, -- Steelbound Devourer
+    [213339] = 194780, -- Great Northern Elderhorn
+    [261437] = 274621, -- Mecha-Mogul Mk2
+    [294143] = 294193, -- X-995 Mechanocat
+    [336041] = 338052, -- Bonesewn Fleshroc
+    [342668] = 365050, -- Desertwing Hunter
+    [342671] = 365040, -- Pale Regal Cervid
+    [342678] = 365046, -- Vespoid Flutterer
+    [346719] = 365072, -- Serenade
+    [359230] = 365064, -- Curious Crystalsniffer
+    [359231] = 365065, -- Darkened Vombata
+    [359232] = 365068, -- Adorned Vombata
+    [359277] = 365042, -- Sundered Zerethsteed
+    [359278] = 365045, -- Deathrunner
+    [359364] = 365047, -- Bronzewing Vespoid
+    [359366] = 365048, -- Buzz
+    [359367] = 365049, -- Forged Spiteflyer
+    [359372] = 365051, -- Mawdapted Raptora
+    [359373] = 365052, -- Raptora Swooper
+    [359376] = 365073, -- Bronze Helicid
+    [359377] = 365074, -- Unsuccessful Prototype Fleetpod
+    [359378] = 365076, -- Scarlet Helicid
+    [359401] = 365055, -- Genesis Crawler
+    [359402] = 365056, -- Tarachnid Creeper
+    [359403] = 365057, -- Ineffable Skitterer
+    [359413] = 365058, -- Goldplate Bufonid
+    [363701] = 365061, -- Patient Bufonid
+    [363703] = 365062, -- Prototype Leaper
+    [363706] = 365063, -- Russet Bufonid
+    [367673] = 367704, -- Heartbond Lupine
+})
+
 ADDON.DB.Source["Black Market"] = {
 [17481] = true, -- Rivendare's Deathcharger
 [24242] = true, -- Swift Razzashi Raptor
