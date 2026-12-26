@@ -87,6 +87,7 @@ renderToolbar = function()
             hooksecurefunc(MountJournal.SummonRandomFavoriteSpellFrame, "UpdateVisibility", function (self) self:Show() end)
             MountJournal.SummonRandomFavoriteSpellFrame:Show()
         end
+        MountJournal.SummonRandomFavoriteSpellFrame.UpdateVisibility = function() end
     end
 end
 

@@ -113,6 +113,14 @@ local function InitMountButton(button, elementData)
     if (button.showingTooltip) then
         MountJournalMountButton_UpdateTooltip(button);
     end
+
+	if InputUtil.IsGamepadUIEnabled() then
+		SmartNavigation_ClearJumpNavigationOverrides(button.DragButton);
+
+		SmartNavigation_AddIgnoreInputNavigationOverride(button.DragButton, SMART_NAV_INPUT_DIRECTION.UP);
+		SmartNavigation_AddIgnoreInputNavigationOverride(button.DragButton, SMART_NAV_INPUT_DIRECTION.DOWN);
+		SmartNavigation_AddIgnoreInputNavigationOverride(button.DragButton, SMART_NAV_INPUT_DIRECTION.LEFT);
+	end
 end
 
 local function SetupExtras(button)
@@ -225,7 +233,7 @@ end
 
 ADDON.Events:RegisterCallback("preloadUI", function()
     MountJournal.ScrollBox:ForEachFrame(SetupExtras)
-    local owner = ADDON_NAME .. 'enhanced'
+    local owner = ADDON_NAME .. '-enhanced-list'
     ScrollUtil.AddAcquiredFrameCallback(MountJournal.ScrollBox, function(_, button, _, new)
         if new then
             SetupExtras(button)
