@@ -1094,7 +1094,6 @@ ADDON.DB.Source = {
         [418078] = 18646, -- Pattie - Whodunnit?
         [424474] = 19349, -- Shadow Dusk Dreamsaber - Glory of the Dream Raider
         [424607] = 19458, -- Taivan - A World Awoken
-        [439138] = 19574, -- Voyaging Wilderling - Awakening the Dragonflight Raids
         [440444] = 20501, -- Zovaal's Soul Eater - Back from the Beyond
 
         -- War Within
@@ -1140,6 +1139,7 @@ ADDON.DB.Source = {
         [1301775] = 63104, -- Umbral Ashes - Umbral Champion: Midnight Season 1
         [1314715] = 63715, -- Loa-Blessed Wayfarer - Let Me Solo Him: Kindo'jan
         [1323203] = 64207, -- Markeet of the Infinite - Master of the Turbulent Timeways VI
+        [1297404] = 63333, -- Apophic Soul Crusher - Let Me Solo Him: Azta'rec
 
         ------------------------------
         -- Alliance ------------------
@@ -1541,6 +1541,7 @@ ADDON.DB.Source = {
             [1261681] = true, -- Bronze Gravewing
             [1263369] = true, -- Skypaw Glimmerfur
             [1263387] = true, -- Crimson Lupine
+            [1264184] = true, -- Spawn of Vyranoth
             [1264988] = true, -- Snowpaw Glimmerfur Prowler
         },
 
@@ -1743,6 +1744,7 @@ ADDON.DB.FeatsOfStrength = {
     [1831] = {19091, 19295}, -- Verdant Gladiator's Slitherdrake - Gladiator: Dragonflight Season 3
     [2056] = 19501, -- Vicious Dreamtalon -- Draconic Combatant
     [2057] = 19502, -- Vicious Dreamtalon -- Draconic Combatant
+    [2091] = 19574, -- Voyaging Wilderling - Awakening the Dragonflight Raids
     [2142] = 20593, -- August Phoenix
     [2143] = 19876, -- Astral Emperor's Serpent
     [2150] = 40397, -- Vicious Skyflayer - Forged Combatant -- War Within: Season 1
