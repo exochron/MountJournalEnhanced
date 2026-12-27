@@ -15,9 +15,11 @@ ADDON.DB.Source.Reputation[1298450] = true; -- White Kodo
 ADDON.DB.Source.Reputation[1298496] = true; -- Black Skeletal Horse
 ADDON.DB.Source.Reputation[1301636] = true; -- Pack Kodo
 ADDON.DB.Source.Reputation[1303075] = true; -- Lavender Kodo
+ADDON.DB.Source.Reputation[1309271] = true; -- Shadowsong Prowler
 
 ADDON.DB.Source.Instance[24242] = true; -- Swift Razzashi Raptor
 ADDON.DB.Source.Instance[24252] = true; -- Swift Zulian Tiger (maybe not available)
+ADDON.DB.Source.Instance[1309381] = true; -- Mossmane Groverunner
 
 ADDON.DB.Source.Class[1279399] = true; -- Summon Warhorse
 ADDON.DB.Source.Class[1296534] = true; -- Summon Forsaken Charger
