@@ -256,7 +256,7 @@ local function updateContainer(mountId, container)
         container.CustomizationCount.Text:SetText(parseCustomization(ADDON.DB.Customization[mountId]))
     end
 
-    local useCount, travelTime, travelDistance, learnedTime
+    local useCount, _, travelTime, travelDistance, learnedTime
     if trackingEnabled then
         useCount, _, travelTime, travelDistance, learnedTime = ADDON:GetMountStatistics(mountId)
     end
