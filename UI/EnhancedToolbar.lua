@@ -83,11 +83,6 @@ renderToolbar = function()
 
     if MountJournal.SummonRandomFavoriteSpellFrame then
         MountJournal.SummonRandomFavoriteSpellFrame.Label:SetShown(activeCount == 1 and MountJournal.SummonRandomFavoriteSpellFrame.Button:IsShown())
-        if not BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES then
-            hooksecurefunc(MountJournal.SummonRandomFavoriteSpellFrame, "UpdateVisibility", function (self) self:Show() end)
-            MountJournal.SummonRandomFavoriteSpellFrame:Show()
-        end
-        MountJournal.SummonRandomFavoriteSpellFrame.UpdateVisibility = function() end
     end
 end
 
@@ -103,10 +98,17 @@ function ADDON.UI:RegisterToolbarGroup(name, ...)
     end
 end
 
+ADDON.Events:RegisterCallback("OnJournalLoaded", function()
+    if MountJournal.SummonRandomFavoriteSpellFrame then
+        -- overwrite toggle based on BLIZZARD_COLLECTIONS_MOUNT_JOURNAL_SHOW_FAVORITES
+        MountJournal.SummonRandomFavoriteSpellFrame.UpdateVisibility = function() end
+    end
+end, "toolbar")
+
 ADDON.Events:RegisterCallback("loadUI", function()
     if MountJournal.SummonRandomFavoriteSpellFrame then
         if InCombatLockdown() then
-            -- can't adjust SummonRandomFavoriteSpellFrame.Button directly since it's a secure frame
+            -- can't adjust SummonRandomFavoriteSpellFrame.Button directly since it's a protected frame
             local placeholder = CreateFrame("Frame", nil, MountJournal)
             placeholder:SetSize(33.000026,33.000026)
             ADDON.UI:RegisterToolbarGroup("00-random-mount", placeholder)
